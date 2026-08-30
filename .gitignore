@@ -5,3 +5,10 @@ __pycache__/
 dist/
 build/
 .venv/
+.opencode
+
+# Local caches and generated analysis artifacts
+.pytest_cache/
+tmp/
+plot_*.html
+plot_*.png
