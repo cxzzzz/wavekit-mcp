@@ -1,41 +1,18 @@
 # wavekit-mcp configuration
-# All fields are optional; values shown are the defaults.
+# https://github.com/cxzzzz/wavekit-mcp
+#
+# All values shown below are defaults. Uncomment only the settings you want to override.
 
-[server]
-transport = "stdio"          # stdio | streamable-http
-host      = "0.0.0.0"       # only used when transport = streamable-http
-port      = 8080             # only used when transport = streamable-http
+# [limits]
+# max_sessions = 5
+# run_timeout_sec = 0          # 0 or unset = no timeout (recommended; rely on client cancellation)
+# output_max_chars = 16000
 
-[limits]
-max_sessions         = 5      # max concurrent sessions
-run_timeout_sec      = 120    # seconds before a run() call is killed
-output_max_chars     = 500    # stdout/stderr truncation limit per run()
-result_str_max       = 500    # string result truncation limit
-history_max          = 500    # max history entries kept per session
+# [log]
+# file = ""                    # empty = log to stderr only
+# level = "INFO"               # DEBUG | INFO | WARNING | ERROR
 
-[file_access]
-read_enabled         = false
-write_enabled        = false
-# Glob patterns for allowed paths. '**' matches any number of directories.
-read_allowed_paths   = ["/tmp/**"]
-write_allowed_paths  = ["/tmp/**"]
-
-# Examples of more permissive configs:
-# read_allowed_paths  = ["/home/user/sim/**", "/data/waves/**", "/tmp/**"]
-# write_allowed_paths = ["/home/user/results/**", "/tmp/**"]
-
-[log]
-file  = ""           # path to log file; empty = stderr only
-level = "INFO"       # DEBUG / INFO / WARNING / ERROR
-
-[sandbox]
-# Glob patterns for modules that can be imported beyond the built-in allowlist.
-# The default allowlist includes: wavekit, wavekit.*, numpy, numpy.*.
-# Use this to allow additional packages like plotting libraries.
-# allowed_imports = []
-# Examples:
-#   allowed_imports = ["plotly"]           # allow plotly only
-#   allowed_imports = ["plotly.*"]         # allow plotly and all submodules
-#   allowed_imports = ["matplotlib.*"]     # allow matplotlib and all submodules
-#   allowed_imports = ["plotly", "matplotlib.*", "scipy.*"]
-#   allowed_imports = ["*"]                # allow all imports (disables import restrictions)
+# [server]
+# transport = "stdio"          # stdio | streamable-http
+# host = "127.0.0.1"
+# port = 8080

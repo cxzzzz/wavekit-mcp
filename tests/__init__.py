@@ -1,1 +1,1 @@
-"""Tests for wavekit-mcp viewer module."""
+"""Tests for wavekit-mcp."""

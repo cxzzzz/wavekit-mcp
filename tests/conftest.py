@@ -1,63 +1,41 @@
-"""Pytest configuration and fixtures."""
+"""Pytest configuration and shared fixtures."""
 
-import pytest
+from __future__ import annotations
+
 import tempfile
 from pathlib import Path
-from types import SimpleNamespace
+
+import pytest
 
 
 @pytest.fixture
 def temp_vcd_file():
-    """Create a temporary VCD file for testing."""
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.vcd', delete=False) as f:
-        # Write a minimal VCD file
-        f.write("""$timescale 1ns $end
+    """Create a minimal valid VCD file for testing."""
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".vcd", delete=False) as f:
+        f.write(
+            """$timescale 1ns $end
+$scope module tb $end
 $var wire 1 a clk $end
-$var wire 8 b data[7:0] $end
+$var wire 8 b data [7:0] $end
+$upscope $end
 $enddefinitions $end
 #0
-$var wire 1 a 0 $end
-$var wire 8 b 00000000 $end
+0a
+b00000000 b
 #10
-$var wire 1 a 1 $end
+1a
 #20
-$var wire 1 a 0 $end
-$var wire 8 b 11111111 $end
+0a
+b00000101 b
 #30
-$var wire 1 a 1 $end
+1a
 #40
-$var wire 1 a 0 $end
-$var wire 8 b 01010101 $end
-""")
+0a
+b00001010 b
+#50
+1a
+"""
+        )
         path = f.name
     yield path
-    # Cleanup
-    try:
-        Path(path).unlink()
-    except Exception:
-        pass
-
-
-@pytest.fixture
-def sample_waveform_data():
-    """Create sample waveform data for testing using real wavekit.Waveform."""
-    import numpy as np
-    from wavekit import Waveform
-
-    def create_waveform(full_name, values, times):
-        signal = SimpleNamespace(name=full_name.split('.')[-1], full_name=full_name)
-        return Waveform(
-            signal=signal,
-            value=np.array(values),
-            time=np.array(times),
-            clock=np.arange(len(values)),
-        )
-
-    return create_waveform
-
-
-def pytest_configure(config):
-    """Register custom markers."""
-    config.addinivalue_line(
-        "markers", "integration: marks tests as requiring Surfer binary"
-    )
+    Path(path).unlink(missing_ok=True)

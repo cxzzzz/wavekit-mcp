@@ -1,13 +1,12 @@
-from importlib.metadata import version, PackageNotFoundError
+from importlib.metadata import PackageNotFoundError, version
 
-from .config import Config
-from .session import SessionManager
-from .server import mcp, main
-
-# Version is read from package metadata (pyproject.toml)
 try:
     __version__ = version("wavekit-mcp")
 except PackageNotFoundError:
     __version__ = "unknown"
 
-__all__ = ["Config", "SessionManager", "mcp", "main", "__version__"]
+from .config import Config
+from .server import create_server, main
+from .session import SessionManager
+
+__all__ = ["Config", "SessionManager", "create_server", "main", "__version__"]
